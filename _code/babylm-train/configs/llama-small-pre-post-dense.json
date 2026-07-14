@@ -1,0 +1,28 @@
+{
+  "name": "llama-small-pre-post-dense",
+  "architecture": "llama",
+  "dataset_loader": "json",
+  "data_files": {
+    "train": [
+      "../../_datasets/22_05_2026/20260521-185306/dataset_archive/result_dict_PreTrain.json",
+      "../../_datasets/22_05_2026/20260521-185306/dataset_archive/result_dict_PostTrain.json"
+    ]
+  },
+  "output_dir": "outputs/llama-small-pre-post-dense",
+  "block_size": 256,
+  "hidden_size": 256,
+  "intermediate_size": 1024,
+  "num_layers": 4,
+  "num_heads": 4,
+  "num_key_value_heads": 4,
+  "dropout": 0.1,
+  "rope_theta": 500000.0,
+  "train_batch_size": 64,
+  "eval_batch_size": 32,
+  "gradient_accumulation_steps": 1,
+  "epochs": 10,
+  "learning_rate": 0.0012,
+  "weight_decay": 0.1,
+  "warmup_steps": 50,
+  "fp16": true
+}

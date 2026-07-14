@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.cache/
+data/
+outputs/
+raw_data/*
+tokenizers/*
+scripts/sweep_configs/
+scripts/zip_sweep_configs/
+**/log_run_*.txt
+**/*.private.py
+**/*.private.*
+outputs_old/

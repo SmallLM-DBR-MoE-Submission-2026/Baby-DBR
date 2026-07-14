@@ -1,0 +1,7 @@
+bertopic===0.17.4
+datasets===4.8.5
+kaleido===1.2.0
+pydantic===2.13.3
+tqdm===4.67.3
+pysbd===0.3.4
+unidecode===1.4.0

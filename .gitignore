@@ -1,0 +1,11 @@
+# Venv's
+.venv
+venv
+*.npy
+**/__pycache__/
+*.pyc
+**/.idea
+**/run_data
+
+**/dataset/**
+**/dataset_run/**

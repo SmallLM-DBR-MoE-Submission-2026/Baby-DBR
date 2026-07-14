@@ -1,0 +1,175 @@
+{
+  "name_comment": "Merged sweeps 3+4+5: routing saturation (top_p 0.5/0.7/0.9/0.95, top_k 1-5, all_experts) plus dense width-matched (5632) and narrow (512) baselines (num_experts=1).",
+  "name": [
+    "llama_moe_grad_top_p_0_5",
+    "llama_moe_grad_top_p_0_7",
+    "llama_moe_grad_top_p_0_9",
+    "llama_moe_grad_top_k1",
+    "llama_moe_grad_top_k2",
+    "llama_moe_grad_top_k3",
+    "llama_moe_grad_all_experts",
+    "llama_moe_grad_top_p_0_95",
+    "llama_moe_grad_top_k4",
+    "llama_moe_grad_top_k5",
+    "llama_dense_width_matched_5632",
+    "llama_dense_narrow_512"
+  ],
+
+  "routing_mode_phase_2": [
+    "top_p_experts",
+    "top_p_experts",
+    "top_p_experts",
+    "top_k_experts",
+    "top_k_experts",
+    "top_k_experts",
+    "all_experts",
+    "top_p_experts",
+    "top_k_experts",
+    "top_k_experts",
+    "all_experts",
+    "all_experts"
+  ],
+  "top_p_experts__threshold": [
+    0.5,
+    0.7,
+    0.9,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.95,
+    0.7,
+    0.7,
+    0.7,
+    0.7
+  ],
+  "experts_top_k": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    1,
+    1,
+    4,
+    5,
+    1,
+    1
+  ],
+  "num_experts": [
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    1,
+    1
+  ],
+  "expert_intermediate_size": [
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    5632,
+    512
+  ],
+  "use_fixed_expert_mapping": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+  ],
+
+  "routing_mode": "",
+  "routing_mode_phase_1": "all_experts",
+
+  "block_size": 256,
+  "max_position_embeddings": 256,
+  "hidden_size": 256,
+
+  "intermediate_size": 512,
+
+  "num_attention_heads": 4,
+  "num_key_value_heads": 4,
+
+  "num_hidden_layers": 4,
+  "num_moe_layers_of_total": 4,
+  "moe_layers_position": "all",
+  "moe_layers_position_comment": "top, bottom, middle, all, alternating",
+
+  "use_shared_expert": false,
+  "use_shared_expert_weighting": false,
+  "shared_expert_gate_init_std": 0.02,
+  "shared_expert_intermediate_size": 512,
+  "freeze_shared_expert_phase_2": false,
+  "replace_experts_with_shared_expert_phase_2": false,
+
+  "per_device_train_batch_size": 64,
+  "per_device_eval_batch_size": 32,
+  "gradient_accumulation_steps": 1,
+  "eval_steps": 50,
+  "num_train_epochs": 5,
+  "weight_decay": 0.1,
+  "hidden_act": "silu",
+  "mlp_bias": false,
+
+  "attention_dropout": 0.1,
+  "rope_theta": 500000.0,
+
+  "learning_rate": 0.0012,
+  "learning_rate_phase_2": 0.0012,
+  "lr_scheduler_type": "cosine",
+  "lr_scheduler_type_phase_2": "cosine",
+  "warmup_steps": 25,
+  "warmup_steps_phase_2": 100,
+
+  "fp16": false,
+  "bf16": false,
+  "vocab_size": 5000,
+  "tokenizer_min_frequency": 2,
+  "logging_steps": 50,
+  "dataloader_num_workers": 0,
+  "report_to": "none",
+  "max_grad_norm": 1.0,
+
+  "router_aux_loss_coef": 0.01,
+  "router_supervised_loss_coef": 0.05,
+  "router_init_std": 0.02,
+  "router_teacher_forcing": true,
+  "use_router_aux_loss": false,
+  "router_loss_type": "kl",
+
+  "expert_gold_to_internal_mapping": null,
+
+  "expert_assignment": "grad_based",
+  "expert_assignment_comment": "Can either be loss_based, grad_based. Determines how experts are assigned to gold label topics.",
+  "expert_assignment_samples_per_expert": 500,
+  "expert_assignment_sample_min_probability_threshold": 0.75,
+
+  "expert_to_basic_shift_percentage": 0.0,
+
+  "curriculum_learning": false,
+
+  "activate_debug_log": true,
+  "seed": 42
+}

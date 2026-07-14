@@ -1,0 +1,10 @@
+datasets===4.8.5
+pydantic===2.13.3
+tqdm===4.67.3
+pysbd===0.3.4
+pathvalidate===3.3.1
+requests===2.34.1
+scikit-learn===1.8.0
+textdescriptives===2.8.4
+fg-data-profiling===4.19.1
+unidecode==1.4.0

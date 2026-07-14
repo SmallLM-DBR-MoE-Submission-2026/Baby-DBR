@@ -1,0 +1,162 @@
+from typing import Optional, Dict
+
+from transformers import LlamaConfig
+
+
+class LlamaMoEConfig(LlamaConfig):
+
+    model_type = "llama_moe"
+
+    def __init__(
+            self,
+            name: str =  "llama_moe",
+            routing_mode: str = "default",
+            routing_mode_phase_1: str = "default",
+            routing_mode_phase_2: str = "default",
+            block_size: int = 256,
+            hidden_size: int = 256,
+            freeze_non_moe_phase_2: bool = False,
+            freeze_shared_expert_phase_2: bool = False,
+            replace_experts_with_shared_expert_phase_2: bool = False,
+            max_position_embeddings: int = 256,
+            intermediate_size: int = 512,
+            num_hidden_layers: int = 4,
+            expert_assignment_sample_min_probability_threshold: float = 0.75,
+            expert_assignment_samples_per_expert: int = 1000,
+            num_moe_layers_of_total: int = 3,
+            router_teacher_forcing: bool = False,
+            top_p_experts__threshold: float = 0.7,
+            moe_layers_position: str = "all",
+            num_attention_heads: int = 4,
+            num_key_value_heads: int = 4,
+            attention_dropout: float = 0.1,
+            rope_theta: float = 500000.0,
+            per_device_train_batch_size: int = 64,
+            per_device_eval_batch_size: int = 32,
+            eval_steps: int = 50,
+            gradient_accumulation_steps: int = 1,
+            num_train_epochs: int = 1,
+            learning_rate: float = 0.0012,
+            learning_rate_phase_2: float = 0.0012,
+            weight_decay: float = 0.1,
+            warmup_steps: int = 50,
+            warmup_steps_phase_2: int = 500,
+            fp16: bool = False,
+            bf16: bool = True,
+            vocab_size: int = 4000,
+            tokenizer_min_frequency: int = 2,
+            seed: int = 42,
+            logging_steps: int = 50,
+            lr_scheduler_type: str = "cosine",
+            lr_scheduler_type_phase_2: str = "linear",
+            dataloader_num_workers: int = 2,
+            report_to: str = "tensorboard",
+            max_grad_norm: float = 1.0,
+            num_experts: int = 4,
+            experts_top_k: int = 1,
+            use_router_aux_loss: bool = False,
+            router_aux_loss_coef: float = 0.01,
+            router_supervised_loss_coef: float = 0.01,
+            router_init_std: float = 0.02,
+            expert_intermediate_size: int = 512,
+            hidden_act: str = "silu",
+            mlp_bias: bool = False,
+            pad_token_id: int | None = None,
+            bos_token_id: int | None = None,
+            eos_token_id: int | None = None,
+            expert_gold_to_internal_mapping: Optional[Dict[int, int]] = None,
+            use_shared_expert: bool = False,
+            use_shared_expert_weighting: bool = False,
+            shared_expert_gate_init_std: float = 0.02,
+            shared_expert_intermediate_size: int = -1,
+            use_fixed_expert_mapping: bool = False,
+            router_loss_type: str = "kl",
+            activate_debug_log: bool = False,
+            expert_assignment: str = "grad_based",
+            expert_to_basic_shift_percentage: Optional[float] = 0.1,
+            curriculum_learning: bool = False,
+            lix_retention_ratio: Optional[float] = None,
+            **kwargs
+    ):
+        self.name = name
+        self.routing_mode = routing_mode
+        self.block_size = block_size
+        self.routing_mode_phase_1 = routing_mode_phase_1
+        self.routing_mode_phase_2 = routing_mode_phase_2
+        self.hidden_size = hidden_size
+        self.freeze_shared_expert_phase_2 = freeze_shared_expert_phase_2
+        self.freeze_non_moe_phase_2 = freeze_non_moe_phase_2
+        self.top_p_experts__threshold = top_p_experts__threshold
+        self.num_hidden_layers = num_hidden_layers
+        self.num_moe_layers_of_total = num_moe_layers_of_total
+        self.moe_layers_position = moe_layers_position
+        self.router_teacher_forcing = router_teacher_forcing
+        self.num_attention_heads = num_attention_heads
+        self.num_key_value_heads = num_key_value_heads
+        self.attention_dropout = attention_dropout
+        self.rope_theta = rope_theta
+        self.per_device_train_batch_size = per_device_train_batch_size
+        self.per_device_eval_batch_size = per_device_eval_batch_size
+        self.replace_experts_with_shared_expert_phase_2 = replace_experts_with_shared_expert_phase_2
+        self.eval_steps = eval_steps
+        self.gradient_accumulation_steps = gradient_accumulation_steps
+        self.num_train_epochs = num_train_epochs
+        self.learning_rate = learning_rate
+        self.weight_decay = weight_decay
+        self.warmup_steps = warmup_steps
+        self.warmup_steps_phase_2 = warmup_steps_phase_2
+        self.fp16 = fp16
+        self.bf16 = bf16
+        self.vocab_size = vocab_size
+        self.tokenizer_min_frequency = tokenizer_min_frequency
+        self.seed = seed
+        self.logging_steps = logging_steps
+        self.lr_scheduler_type = lr_scheduler_type
+        self.lr_scheduler_type_phase_2 = lr_scheduler_type_phase_2
+        self.dataloader_num_workers = dataloader_num_workers
+        self.report_to = report_to
+        self.max_grad_norm = max_grad_norm
+        self.num_experts = num_experts
+        self.experts_top_k = experts_top_k
+        self.use_router_aux_loss = use_router_aux_loss
+        self.router_aux_loss_coef = router_aux_loss_coef
+        self.router_supervised_loss_coef = router_supervised_loss_coef
+        self.router_init_std = router_init_std
+        self.expert_intermediate_size = expert_intermediate_size
+        self.hidden_act = hidden_act
+        self.mlp_bias = mlp_bias
+        self.max_position_embeddings = max_position_embeddings
+        self.pad_token_id = pad_token_id
+        self.bos_token_id = bos_token_id
+        self.eos_token_id = eos_token_id
+        self.intermediate_size = intermediate_size
+        self.expert_gold_to_internal_mapping = expert_gold_to_internal_mapping
+        self.use_shared_expert = use_shared_expert
+        self.use_shared_expert_weighting = use_shared_expert_weighting
+        self.shared_expert_gate_init_std = shared_expert_gate_init_std
+        self.shared_expert_intermediate_size = shared_expert_intermediate_size
+        self.use_fixed_expert_mapping = use_fixed_expert_mapping
+        self.expert_assignment_samples_per_expert = expert_assignment_samples_per_expert
+        self.expert_assignment_sample_min_probability_threshold = expert_assignment_sample_min_probability_threshold
+        self.router_loss_type = router_loss_type
+        self.activate_debug_log = activate_debug_log
+        self.expert_assignment = expert_assignment
+        self.expert_to_basic_shift_percentage = expert_to_basic_shift_percentage
+        self.curriculum_learning = curriculum_learning
+        self.lix_retention_ratio = lix_retention_ratio
+        self.learning_rate_phase_2 = learning_rate_phase_2
+        super().__init__(
+            vocab_size=vocab_size,
+            bos_token_id=None,
+            eos_token_id=None,
+            pad_token_id=None,
+            max_position_embeddings=block_size,
+            hidden_size=hidden_size,
+            intermediate_size=intermediate_size,
+            num_hidden_layers=num_hidden_layers,
+            num_attention_heads=num_attention_heads,
+            num_key_value_heads=num_key_value_heads,
+            attention_dropout=attention_dropout,
+            rope_theta=rope_theta,
+            **kwargs
+        )
